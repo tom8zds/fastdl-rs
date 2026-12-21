@@ -1,0 +1,19 @@
+[Unit]
+Description=FastDL Rust preview on localhost
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/lib/fastdl-rs
+ExecStart=%h/.local/lib/fastdl-rs/fastdl-web-rs --listen 127.0.0.1:8788
+EnvironmentFile=-%h/.config/fastdl-rs/preview.env
+UMask=0077
+KillMode=mixed
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

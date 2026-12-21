@@ -1,0 +1,33 @@
+[package]
+name = "fastdl-rs"
+version = "0.8.0"
+edition = "2024"
+default-run = "fastdl-rs"
+publish = false
+description = "A resumable range download engine with isolated Rust workers"
+
+[dependencies]
+anyhow = "1"
+async-stream = "0.3"
+axum = "0.8"
+clap = { version = "4.6", features = ["derive", "env"] }
+hex = "0.4"
+httpdate = "1.0"
+libc = "0.2"
+percent-encoding = "2.3"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+rustix = { version = "1", features = ["fs", "net"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2.6"
+tempfile = "3"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+url = "2.5"
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+strip = "debuginfo"

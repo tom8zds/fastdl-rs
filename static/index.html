@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>FastDL Rust</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 32 32"><path d="M5 5h21l-3 5H2zm-1 8h16l-3 5H1zm7 7h6v4l6-6h7L14 32 4 20z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h4m5 0h7M4 18h10m5 0h1M4 12h8m5 0h3"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="14.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m-1-8h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-speed" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-9h5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6.5 1-3 3a4.24 4.24 0 0 0 6 6l3-3m-3-10 3-3a4.24 4.24 0 0 1 6 6l-3 3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Zm0 0v5h5M9 13h6m-6 4h4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 4h18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14m-8 4v7m4-7v7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4z"/></symbol>
+    <symbol id="i-pool" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h1m-1 10h1"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h8M4 6h.1M4 12h.1M4 18h.1"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="page header-inner">
+      <div class="brand"><svg class="icon mark" aria-hidden="true"><use href="#i-mark"/></svg>FastDL <span>Rust</span></div>
+      <nav id="tools" aria-label="Console" hidden>
+        <span id="connection"><i></i><span>Connecting</span></span>
+        <button id="settings-open" aria-label="Settings" aria-haspopup="dialog"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></button>
+        <button class="round" id="logout" aria-label="Sign out" title="Sign out"><svg class="icon"><use href="#i-exit"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <section id="login" class="login panel" hidden>
+      <div class="login-symbol"><svg class="icon mark" aria-hidden="true"><use href="#i-mark"/></svg></div>
+      <h1>Sign in to FastDL</h1>
+      <p>Enter your access token to manage downloads.</p>
+      <form id="login-form">
+        <label for="token">Access token</label>
+        <input id="token" type="password" autocomplete="current-password" placeholder="Paste your token" required>
+        <button class="primary">Sign in</button>
+      </form>
+      <p id="login-error" role="alert" class="error"></p>
+      <p class="hint">Find your token in the server terminal</p>
+      <div class="code-line"><code>fastdl-rs token</code><button id="copy-command" class="round ghost" aria-label="Copy command" title="Copy command"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+    </section>
+
+    <div id="app" hidden>
+      <div class="titlebar">
+        <h1>Downloads</h1>
+        <div class="stats">
+          <span class="speed" title="Combined speed of active downloads in megabits per second over the last 5 seconds"><svg class="icon"><use href="#i-speed"/></svg><strong id="rate">0 Mbps</strong><span>5s avg</span></span>
+          <span id="active-stat"><strong id="active-count">0</strong> <span id="limit-ratio">/ <span id="active-limit">–</span></span> active</span>
+          <span><strong id="queued-count">0</strong> queued</span>
+          <span id="worker-stat"><strong id="worker-count">0</strong> <span id="worker-ratio">/ <span id="worker-capacity">–</span></span> <span id="worker-label">workers</span></span>
+        </div>
+      </div>
+      <form id="download-form" class="panel composer" aria-label="New download">
+        <div class="url-row">
+          <label class="field link">
+            <svg class="icon"><use href="#i-link"/></svg>
+            <input aria-label="File URL" id="url" type="url" placeholder="Paste an HTTP or HTTPS link" required maxlength="8192" autocomplete="off" spellcheck="false">
+          </label>
+          <button type="submit" class="primary" aria-label="Add to queue"><svg class="icon"><use href="#i-down"/></svg><span>Add to queue</span></button>
+        </div>
+        <div class="file-options">
+          <label class="field">
+            <svg class="icon"><use href="#i-file"/></svg><span>File name</span>
+            <input id="name" type="text" placeholder="From URL" maxlength="255" autocomplete="off">
+          </label>
+          <div class="field folder">
+            <svg class="icon"><use href="#i-folder"/></svg><label for="directory">Save to</label>
+            <input id="directory" type="text" placeholder="Default folder" autocomplete="off" spellcheck="false">
+            <button id="set-default" type="button" class="round ghost" aria-label="Set as default" title="Set this folder as default"><svg class="icon"><use href="#i-pin"/></svg></button>
+          </div>
+        </div>
+      </form>
+      <div class="queue-head">
+        <h2>Transfer queue <span id="job-count" class="count">0</span></h2>
+        <label class="toggle"><input id="active-only" type="checkbox" role="switch">Active only</label>
+      </div>
+      <div class="pool-notice" id="pool-notice" hidden>
+        <span role="status" id="pool-message"></span>
+        <button id="pool-manage" aria-haspopup="dialog">Manage pool</button>
+      </div>
+      <section id="jobs" class="jobs" aria-label="Transfers"></section>
+      <section id="empty" class="empty" hidden>
+        <svg viewBox="0 0 126 86" width="126" height="86" fill="none" aria-hidden="true">
+          <g stroke="#2d414c"><path d="M4 40h14m-7-7v14M102 22h10m-5-5v10M104 58h16"/><circle cx="28" cy="15" r="2"/><circle cx="93" cy="72" r="2"/></g>
+          <circle cx="63" cy="42" r="36" stroke="#253643" stroke-dasharray="2 5"/>
+          <circle cx="63" cy="42" r="28" fill="#14262b"/>
+          <use href="#i-down" x="48" y="26" width="30" height="30" stroke="#5edac0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+        </svg>
+        <h3 id="empty-title">Your queue is empty</h3>
+        <p id="empty-copy">Add a link above to start your first download.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head">
+      <h2 id="settings-title">Settings</h2>
+      <button class="round" id="settings-close" aria-label="Close settings"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <section id="scheduling" aria-label="Download scheduling" hidden>
+      <div class="section-head">
+        <label for="max-concurrent-downloads">Concurrent downloads</label>
+        <div class="select">
+          <select id="max-concurrent-downloads" aria-describedby="limit-hint"></select>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </div>
+      </div>
+      <p id="limit-hint">Active downloads share the pool. Lowering the limit lets them finish.</p>
+      <div id="request-setting" hidden>
+        <div class="section-head">
+          <label for="request-mib">Request size</label>
+          <div class="select">
+            <select id="request-mib" aria-describedby="request-hint">
+              <option value="0">Auto</option>
+              <option value="1">1 MiB</option>
+              <option value="2">2 MiB</option>
+              <option value="4">4 MiB</option>
+              <option value="8">8 MiB</option>
+              <option value="16">16 MiB</option>
+              <option value="32">32 MiB</option>
+              <option value="64">64 MiB</option>
+            </select>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </div>
+        </div>
+        <p id="request-hint">Auto adapts to each worker’s speed. On large files, workers can extend their ranges without a new request. Changes apply to new requests.</p>
+      </div>
+      <div class="section-head pool-switch">
+        <label for="pool-enabled">Keep workers ready</label>
+        <span class="toggle"><input id="pool-enabled" type="checkbox" role="switch" aria-describedby="pool-hint"></span>
+      </div>
+      <p id="pool-hint"><span id="pool-status" role="status"></span><span id="pool-help"></span></p>
+      <p id="scheduler-error" role="alert" class="error"></p>
+    </section>
+    <section>
+      <h3>Default download folder</h3>
+      <code id="destination"></code>
+      <p>Select the bookmark next to your folder to make it the default.</p>
+    </section>
+    <section>
+      <div class="section-head"><h3>Worker selection</h3><button id="benchmark"><svg class="icon"><use href="#i-speed"/></svg>Benchmark pool</button></div>
+      <p id="selection-hint">Select workers from the existing allocation.</p>
+      <form id="pool-form">
+        <div class="fields">
+          <label>Start IP<input id="start" type="text" inputmode="decimal" required></label>
+          <label>End IP<input id="end" type="text" inputmode="decimal" required></label>
+          <label>Workers<input id="count" type="number" min="1" max="16" required></label>
+        </div>
+        <div id="ips" class="chips"></div>
+        <label class="check"><input id="reserved" type="checkbox" required>These workers are allocated to this downloader.</label>
+        <div class="section-head"><span class="hint">Host routing <strong id="host-ip">unchanged</strong></span><button type="submit" class="primary">Apply pool</button></div>
+      </form>
+    </section>
+    <section>
+      <h3>aria2 JSON-RPC</h3>
+      <p>Use HTTP POST and your FastDL token as the RPC secret.</p>
+      <div class="code-line"><code id="rpc-endpoint"></code><button id="copy-endpoint" class="round ghost" title="Copy endpoint" aria-label="Copy endpoint"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+    </section>
+    <p class="error" role="alert" id="settings-error"></p>
+  </dialog>
+  <dialog id="log-dialog" aria-labelledby="log-title">
+    <div class="dialog-head">
+      <h2 id="log-title">Transfer log</h2>
+      <button class="round" id="close-log" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <pre id="log-content"></pre>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-message delete-name">
+    <form id="delete-form">
+      <div class="delete-heading"><svg class="icon"><use href="#i-trash"/></svg><h2 id="delete-title">Delete task?</h2></div>
+      <strong id="delete-name"></strong>
+      <p id="delete-message"></p>
+      <label id="discard-option" class="check"><input id="discard-partial" type="checkbox">Discard partial download</label>
+      <p class="error" role="alert" id="delete-error"></p>
+      <div class="delete-actions"><button id="keep-task" type="button" autofocus>Keep task</button><button class="danger" id="confirm-delete" type="submit">Delete task</button></div>
+    </form>
+  </dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>
